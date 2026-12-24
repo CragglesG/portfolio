@@ -15,7 +15,7 @@ function ProjectList({ limit }: { limit?: number }) {
         <Link
           key={post.slug}
           className="group block rounded-lg border border-neutral-200 dark:border-neutral-800 px-4 py-3 transition-all hover:border-neutral-400 hover:bg-neutral-50 dark:hover:border-neutral-600 dark:hover:bg-neutral-900"
-          href={`/portfolio/${post.slug}`}
+          href={`/portfolio/${encodeURIComponent(post.slug)}`}
         >
           <div className="flex flex-col md:flex-row md:items-baseline md:justify-between">
             <p className="font-medium text-neutral-900 dark:text-neutral-100 tracking-tight">
