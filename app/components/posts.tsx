@@ -13,7 +13,7 @@ function ProjectList({ limit }: { limit?: number }) {
     <div className="flex flex-col space-y-3">
       {allPosts.slice(0, limit).map((post) => (
         <Link
-          key={post.slug}
+          key={encodeURIComponent(post.slug)}
           className="group block rounded-lg border border-neutral-200 dark:border-neutral-800 px-4 py-3 transition-all hover:border-neutral-400 hover:bg-neutral-50 dark:hover:border-neutral-600 dark:hover:bg-neutral-900"
           href={`/portfolio/${encodeURIComponent(post.slug)}`}
         >
