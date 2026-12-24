@@ -1,10 +1,10 @@
 import { baseUrl } from 'app/sitemap'
-import { getBlogPosts } from 'app/blog/utils'
+import { getPortfolioPosts } from 'app/portfolio/utils'
 
 export async function GET() {
-  let allBlogs = await getBlogPosts()
+  let allProjects = await getPortfolioPosts()
 
-  const itemsXml = allBlogs
+  const itemsXml = allProjects
     .sort((a, b) => {
       if (new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)) {
         return -1
@@ -15,7 +15,7 @@ export async function GET() {
       (post) =>
         `<item>
           <title>${post.metadata.title}</title>
-          <link>${baseUrl}/blog/${post.slug}</link>
+          <link>${baseUrl}/portfolio/${post.slug}</link>
           <description>${post.metadata.summary || ''}</description>
           <pubDate>${new Date(
             post.metadata.publishedAt
@@ -27,9 +27,9 @@ export async function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
   <rss version="2.0">
     <channel>
-        <title>Craig's Portfolio & Blog</title>
+        <title>Craig's Portfolio</title>
         <link>${baseUrl}</link>
-        <description>Craig's portfolio & blog RSS feed</description>
+        <description>Craig's projects RSS feed</description>
         ${itemsXml}
     </channel>
   </rss>`
